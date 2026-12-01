@@ -5,6 +5,7 @@ on:
     branches: [master]
     paths:
       - lab6/Containerfile
+  workflow_dispatch:
 
 jobs:
   build:
@@ -15,14 +16,19 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Build image
-        run: docker build -t ghcr.io/fib-gei-si/autopsy:latest lab6
+      - uses: docker/setup-buildx-action@v3
 
-      - name: Log in to GHCR
-        run: echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
 
-      - name: Push image
-        run: |
-          docker tag ghcr.io/fib-gei-si/autopsy:latest ghcr.io/fib-gei-si/autopsy:2.24
-          docker push ghcr.io/fib-gei-si/autopsy:latest
-          docker push ghcr.io/fib-gei-si/autopsy:2.24
+      - uses: docker/build-push-action@v6
+        with:
+          context: lab6
+          file: lab6/Containerfile
+          push: true
+          tags: |
+            ghcr.io/fib-gei-si/autopsy:latest
+            ghcr.io/fib-gei-si/autopsy:2.24
