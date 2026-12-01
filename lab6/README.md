@@ -268,17 +268,21 @@ Answer the following questions in the Atenea form.
 
 ## Deliverables
 
-Submit the following screenshots in Atenea. Use the given file name for each
-one.
+Submit these screenshots in Atenea. Use the given file name for each one.
 
-- `word-du.png`: the "Data Unit" view of the Word file. Show the initial
-  sector, the number of sectors, and the content view.
-- `excel-du.png`: the "Data Unit" view of the Excel file. Show the initial
-  sector, the number of sectors, and the content view.
-- `word.png`: the recovered Word file, opened.
-- `excel.png`: the recovered Excel file, opened.
-- `image.png`: the recovered image.
-- `p3.png`, `p4.png`, `p8.png`: the answers to questions 3, 4, and 8 of the [Quiz](#quiz).
+The three `-du.png` files show the "Data Unit" view of one file each. Show the
+sectors you recover, not the ones that the file system currently allocates.
+Each shot must show the initial sector, the number of sectors, and the content
+view in hex.
+
+- `word-du.png`: `Jimmy Jungle.doc`.
+- `exe-du.png`: `Scheduled Visits.exe`.
+- `coverpage-du.png`: `cover page.jpgc`.
+- `word.png`: the recovered file, opened.
+- `exe.png`: the recovered file, opened.
+- `coverpage.jpg`: the recovered file, opened.
+- `p8.png`: the answer to question 8 of the [Quiz](#quiz). Show the hexdump of
+  the data past the size recorded for the image.
 
 ## References
 
