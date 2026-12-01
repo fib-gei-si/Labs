@@ -28,8 +28,8 @@ evidence is involved.
 
 ## Requisites
 
-1. Download the `image.zip` file from Atenea and unzip it into
-   `$HOME/si-lab6`.
+1. Download [`image.zip`](image.zip) and unzip it into `$HOME/si-lab6`. It is
+   also available in Atenea.
 2. Run the Autopsy container. See [Running Autopsy in Podman](#running-autopsy-in-podman).
 3. Open the Autopsy browser at <http://localhost:9999/autopsy>.
 
