@@ -1,0 +1,28 @@
+name: lab6 autopsy image
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - lab6/Containerfile
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build -t ghcr.io/fib-gei-si/autopsy:latest lab6
+
+      - name: Log in to GHCR
+        run: echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push image
+        run: |
+          docker tag ghcr.io/fib-gei-si/autopsy:latest ghcr.io/fib-gei-si/autopsy:2.24
+          docker push ghcr.io/fib-gei-si/autopsy:latest
+          docker push ghcr.io/fib-gei-si/autopsy:2.24
