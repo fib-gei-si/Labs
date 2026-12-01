@@ -1,4 +1,4 @@
-FROM docker.io/library/debian:stable-slim
+FROM docker.io/library/debian:trixie-slim
 
 # Autopsy 2.24 is a Perl CGI front end for The Sleuth Kit.
 # Autopsy runs under Perl taint mode, which refuses the inherited PATH. It also
